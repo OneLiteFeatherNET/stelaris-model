@@ -6,6 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../data_model.dart';
 import '../../namespaced_data_model.dart';
+import '../../project_content.dart';
 import 'block_state_rule.dart';
 
 part 'block_state_model.freezed.dart';
@@ -22,7 +23,7 @@ part 'block_state_model.g.dart';
 /// user interface.
 @freezed
 abstract class BlockStateModel
-    with _$BlockStateModel, DataModel, NamespacedDataModel {
+    with _$BlockStateModel, DataModel, NamespacedDataModel, ProjectContent {
   const BlockStateModel._();
 
   @JsonSerializable(explicitToJson: true)

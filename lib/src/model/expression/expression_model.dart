@@ -5,6 +5,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../data_model.dart';
+import '../../project_content.dart';
 
 part 'expression_model.freezed.dart';
 
@@ -62,7 +63,7 @@ abstract class ExpressionResult with _$ExpressionResult {
 /// models. It is no `NamespacedDataModel`: an expression is never part of a
 /// resource or data pack, so it needs no resource key, only its [uiName].
 @freezed
-abstract class ExpressionModel with _$ExpressionModel, DataModel {
+abstract class ExpressionModel with _$ExpressionModel, DataModel, ProjectContent {
   const ExpressionModel._();
 
   /// Creates an expression as returned by the backend's expression endpoints.

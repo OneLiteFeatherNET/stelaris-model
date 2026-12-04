@@ -6,6 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'expression_model.dart';
 import '../../data_model.dart';
+import '../../project_content.dart';
 
 part 'expression_function_model.freezed.dart';
 
@@ -31,7 +32,7 @@ enum ExpressionFunctionKind {
 /// namespaced key could be used for neither.
 @freezed
 abstract class ExpressionFunctionModel
-    with _$ExpressionFunctionModel, DataModel {
+    with _$ExpressionFunctionModel, DataModel, ProjectContent {
   const ExpressionFunctionModel._();
 
   /// Creates a function as returned by the backend's function endpoints.

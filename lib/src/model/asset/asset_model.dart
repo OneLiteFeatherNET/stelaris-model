@@ -4,6 +4,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../data_model.dart';
+import '../../project_content.dart';
 
 part 'asset_model.freezed.dart';
 part 'asset_model.g.dart';
@@ -30,7 +31,7 @@ enum AssetKind {
 /// models. It is no `NamespacedDataModel`, because its [key] already
 /// carries the namespace.
 @freezed
-abstract class AssetModel with DataModel, _$AssetModel {
+abstract class AssetModel with DataModel, ProjectContent, _$AssetModel {
   const AssetModel._();
 
   /// Creates an asset as returned by the backend's asset endpoints.

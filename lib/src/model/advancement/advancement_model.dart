@@ -3,6 +3,7 @@ import 'package:vulpes_data/advancement.dart';
 
 import '../../data_model.dart';
 import '../../namespaced_data_model.dart';
+import '../../project_content.dart';
 import 'frame_type_converter.dart';
 
 part 'advancement_model.g.dart';
@@ -19,7 +20,7 @@ Map<String, dynamic> advancementToJson(AdvancementModel item) => item.toJson();
 /// a root and opens its own tab, which uses the [background] texture.
 @freezed
 abstract class AdvancementModel
-    with _$AdvancementModel, DataModel, NamespacedDataModel {
+    with _$AdvancementModel, DataModel, NamespacedDataModel, ProjectContent {
   const AdvancementModel._(); // Add this private constructor
 
   const factory AdvancementModel({

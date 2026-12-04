@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../data_model.dart';
 import '../namespaced_data_model.dart';
+import '../project_content.dart';
 
 part 'attribute_model.g.dart';
 
@@ -13,7 +14,7 @@ AttributeModel attributeFromJson(dynamic json) =>
 Map<String, dynamic> attributeToJson(AttributeModel model) => model.toJson();
 
 @freezed
-abstract class AttributeModel with _$AttributeModel, DataModel, NamespacedDataModel {
+abstract class AttributeModel with _$AttributeModel, DataModel, NamespacedDataModel, ProjectContent {
   const AttributeModel._(); // Add this private constructor
   const factory AttributeModel({
     required String uiName,

@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../data_model.dart';
 import '../namespaced_data_model.dart';
+import '../project_content.dart';
 import '../paginated_result.dart';
 import 'font/font_string_dto.dart';
 
@@ -14,7 +15,7 @@ FontModel fontFromJson(Object? json) =>
 Map<String, dynamic> fontToJson(FontModel item) => item.toJson();
 
 @freezed
-abstract class FontModel with _$FontModel, DataModel, NamespacedDataModel {
+abstract class FontModel with _$FontModel, DataModel, NamespacedDataModel, ProjectContent {
   const FontModel._(); // Add this private constructor
 
   // Define the specific const default directly within the class that uses it.

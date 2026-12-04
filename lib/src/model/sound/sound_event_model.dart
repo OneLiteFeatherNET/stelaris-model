@@ -3,6 +3,7 @@ import 'package:vulpes_data/sound.dart';
 
 import '../../data_model.dart';
 import '../../namespaced_data_model.dart';
+import '../../project_content.dart';
 import '../../paginated_result.dart';
 import 'sound_file_source.dart';
 import 'sound_source_converter.dart';
@@ -17,7 +18,7 @@ SoundEventModel soundEventFromJson(dynamic json) =>
 Map<String, dynamic> soundEventToJson(SoundEventModel model) => model.toJson();
 
 @freezed
-abstract class SoundEventModel with _$SoundEventModel, DataModel, NamespacedDataModel {
+abstract class SoundEventModel with _$SoundEventModel, DataModel, NamespacedDataModel, ProjectContent {
   const SoundEventModel._();
 
   // Define the specific const default directly within the class that uses it.
