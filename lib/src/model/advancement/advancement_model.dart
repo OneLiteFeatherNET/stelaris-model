@@ -20,8 +20,15 @@ Map<String, dynamic> advancementToJson(AdvancementModel item) => item.toJson();
 /// a root and opens its own tab, which uses the [background] texture.
 @freezed
 abstract class AdvancementModel
-    with _$AdvancementModel, DataModel, NamespacedDataModel, ProjectContent {
+    with _$AdvancementModel, DataModel, NamespacedDataModel, ProjectContent<AdvancementModel> {
   const AdvancementModel._(); // Add this private constructor
+
+  @override
+  AdvancementModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  AdvancementModel withComment(String? comment) => copyWith(comment: comment);
 
   const factory AdvancementModel({
     required String uiName,

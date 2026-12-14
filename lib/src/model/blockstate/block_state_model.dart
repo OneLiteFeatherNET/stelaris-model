@@ -23,8 +23,15 @@ part 'block_state_model.g.dart';
 /// user interface.
 @freezed
 abstract class BlockStateModel
-    with _$BlockStateModel, DataModel, NamespacedDataModel, ProjectContent {
+    with _$BlockStateModel, DataModel, NamespacedDataModel, ProjectContent<BlockStateModel> {
   const BlockStateModel._();
+
+  @override
+  BlockStateModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  BlockStateModel withComment(String? comment) => copyWith(comment: comment);
 
   @JsonSerializable(explicitToJson: true)
   const factory BlockStateModel({

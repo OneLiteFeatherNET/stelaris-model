@@ -14,8 +14,16 @@ AttributeModel attributeFromJson(dynamic json) =>
 Map<String, dynamic> attributeToJson(AttributeModel model) => model.toJson();
 
 @freezed
-abstract class AttributeModel with _$AttributeModel, DataModel, NamespacedDataModel, ProjectContent {
+abstract class AttributeModel with _$AttributeModel, DataModel, NamespacedDataModel, ProjectContent<AttributeModel> {
   const AttributeModel._(); // Add this private constructor
+
+  @override
+  AttributeModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  AttributeModel withComment(String? comment) => copyWith(comment: comment);
+
   const factory AttributeModel({
     required String uiName,
     String? id,

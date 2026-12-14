@@ -18,8 +18,15 @@ SoundEventModel soundEventFromJson(dynamic json) =>
 Map<String, dynamic> soundEventToJson(SoundEventModel model) => model.toJson();
 
 @freezed
-abstract class SoundEventModel with _$SoundEventModel, DataModel, NamespacedDataModel, ProjectContent {
+abstract class SoundEventModel with _$SoundEventModel, DataModel, NamespacedDataModel, ProjectContent<SoundEventModel> {
   const SoundEventModel._();
+
+  @override
+  SoundEventModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  SoundEventModel withComment(String? comment) => copyWith(comment: comment);
 
   // Define the specific const default directly within the class that uses it.
   // This is well-encapsulated.

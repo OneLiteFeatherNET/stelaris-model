@@ -63,8 +63,15 @@ abstract class ExpressionResult with _$ExpressionResult {
 /// models. It is no `NamespacedDataModel`: an expression is never part of a
 /// resource or data pack, so it needs no resource key, only its [uiName].
 @freezed
-abstract class ExpressionModel with _$ExpressionModel, DataModel, ProjectContent {
+abstract class ExpressionModel with _$ExpressionModel, DataModel, ProjectContent<ExpressionModel> {
   const ExpressionModel._();
+
+  @override
+  ExpressionModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  ExpressionModel withComment(String? comment) => copyWith(comment: comment);
 
   /// Creates an expression as returned by the backend's expression endpoints.
   /// Expressions are project scoped, so the backend sets [projectId].

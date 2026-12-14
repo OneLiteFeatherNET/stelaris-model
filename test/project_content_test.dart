@@ -56,6 +56,20 @@ void main() {
       expect(content.projectId, 'p1');
       expect(content.comment, 'note');
     });
+
+    test('$name writes its project and notes and stays a $name', () {
+      final content = model as ProjectContent;
+      final moved = content.withProjectId('p2');
+      final noted = content.withComment('other');
+      final cleared = content.withComment(null);
+
+      expect(moved.runtimeType, model.runtimeType);
+      expect(moved.projectId, 'p2');
+      expect(moved.comment, 'note');
+      expect(noted.comment, 'other');
+      expect(noted.projectId, 'p1');
+      expect(cleared.comment, isNull);
+    });
   }
 
   test('a project is no project content', () {
