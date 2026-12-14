@@ -15,8 +15,15 @@ FontModel fontFromJson(Object? json) =>
 Map<String, dynamic> fontToJson(FontModel item) => item.toJson();
 
 @freezed
-abstract class FontModel with _$FontModel, DataModel, NamespacedDataModel, ProjectContent {
+abstract class FontModel with _$FontModel, DataModel, NamespacedDataModel, ProjectContent<FontModel> {
   const FontModel._(); // Add this private constructor
+
+  @override
+  FontModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  FontModel withComment(String? comment) => copyWith(comment: comment);
 
   // Define the specific const default directly within the class that uses it.
   // This is well-encapsulated.

@@ -31,8 +31,15 @@ enum AssetKind {
 /// models. It is no `NamespacedDataModel`, because its [key] already
 /// carries the namespace.
 @freezed
-abstract class AssetModel with DataModel, ProjectContent, _$AssetModel {
+abstract class AssetModel with DataModel, ProjectContent<AssetModel>, _$AssetModel {
   const AssetModel._();
+
+  @override
+  AssetModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  AssetModel withComment(String? comment) => copyWith(comment: comment);
 
   /// Creates an asset as returned by the backend's asset endpoints.
   const factory AssetModel({

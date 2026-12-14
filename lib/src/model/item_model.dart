@@ -17,7 +17,7 @@ ItemModel itemModelFromJson(Object? json) =>
 Map<String, dynamic> itemModelToJson(ItemModel item) => item.toJson();
 
 @freezed
-abstract class ItemModel with _$ItemModel, DataModel, NamespacedDataModel, ProjectContent {
+abstract class ItemModel with _$ItemModel, DataModel, NamespacedDataModel, ProjectContent<ItemModel> {
   // Define the specific const default directly within the class that uses it.
   // This is well-encapsulated.
   static const PaginatedResult<ItemEnchantmentDto> defaultEnchantments =
@@ -40,6 +40,18 @@ abstract class ItemModel with _$ItemModel, DataModel, NamespacedDataModel, Proje
   );
 
   const ItemModel._(); // Add this private constructor
+
+
+  @override
+
+  ItemModel withProjectId(String projectId) =>
+
+      copyWith(projectId: projectId);
+
+
+  @override
+
+  ItemModel withComment(String? comment) => copyWith(comment: comment);
 
   const factory ItemModel({
     required String uiName,

@@ -32,8 +32,15 @@ enum ExpressionFunctionKind {
 /// namespaced key could be used for neither.
 @freezed
 abstract class ExpressionFunctionModel
-    with _$ExpressionFunctionModel, DataModel, ProjectContent {
+    with _$ExpressionFunctionModel, DataModel, ProjectContent<ExpressionFunctionModel> {
   const ExpressionFunctionModel._();
+
+  @override
+  ExpressionFunctionModel withProjectId(String projectId) =>
+      copyWith(projectId: projectId);
+
+  @override
+  ExpressionFunctionModel withComment(String? comment) => copyWith(comment: comment);
 
   /// Creates a function as returned by the backend's function endpoints.
   @JsonSerializable(explicitToJson: true)
