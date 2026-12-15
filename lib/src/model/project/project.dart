@@ -17,6 +17,8 @@ abstract class Project with _$Project implements DataModel, NamespacedDataModel 
     @JsonKey(name: 'docu_url') String? docuUrl,
     String? description,
     @Default(false) bool labor,
+    /// The texture asset used as the icon of the resource pack, null for none.
+    String? packIconAssetId,
     DateTime? creationDate,
     DateTime? modificationDate,
   }) = _Project;
